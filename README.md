@@ -34,3 +34,8 @@ Buka http://127.0.0.1:8000 dan cek API di `/docs`.
 - File bukti pembayaran saat ini disimpan di folder `uploads/`. Pada hosting dengan filesystem ephemeral, pindahkan upload ke object storage persisten sebelum menerima transaksi nyata.
 - QRIS dan transfer masih diverifikasi manual; belum ada payment gateway.
 - Uji booking, login, status pembayaran, dan kebijakan backup sebelum publikasi.
+
+## Pembaruan tampilan
+- Teks antarmuka utama dan panel admin menggunakan Bahasa Indonesia.
+- Tombol **Booking Sekarang**, **Rencanakan Acara**, tombol diskusi kebutuhan, dan tombol **Pilih paket** membuka formulir pemesanan dalam jendela pop-up.
+- Formulir tetap menggunakan API pemesanan dan perhitungan estimasi yang sama.
