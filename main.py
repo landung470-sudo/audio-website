@@ -11,7 +11,10 @@ from bson import ObjectId
 from passlib.context import CryptContext
 
 BASE=Path(__file__).resolve().parent
-PUBLIC=BASE/'public'; UPLOADS=BASE/'uploads'; UPLOADS.mkdir(exist_ok=True)
+PUBLIC=BASE/'public'
+# Avoid /app/uploads, which is already occupied in this FastAPI Cloud deployment.
+UPLOADS=BASE/'mbh_media_storage'/'uploads'
+UPLOADS.mkdir(parents=True, exist_ok=True)
 MONGO_URI=os.getenv('MONGODB_URI','')
 if not MONGO_URI: raise RuntimeError('MONGODB_URI belum diisi. Atur environment variable di hosting.')
 client=MongoClient(MONGO_URI,serverSelectionTimeoutMS=15000)

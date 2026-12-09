@@ -26,3 +26,8 @@ Jangan unggah `.env` berisi rahasia ke GitHub.
 - FastAPI Cloud mengelola proses startup; jangan mengatur Start Command Uvicorn manual pada platform ini.
 - Upload lokal berada di `uploads/`; gunakan object storage persisten sebelum produksi jika filesystem hosting bersifat sementara.
 - QRIS/transfer masih memerlukan verifikasi manual kecuali payment gateway diintegrasikan.
+
+
+### Penyimpanan bukti pembayaran
+
+File bukti pembayaran disimpan pada `mbh_media_storage/uploads/`, bukan `/app/uploads`, agar tidak bentrok dengan path yang sudah ditempati di deployment ini. Periksa kebijakan penyimpanan FastAPI Cloud sebelum mengandalkan disk lokal untuk penyimpanan permanen; untuk bukti transaksi jangka panjang, gunakan penyimpanan objek persisten atau GridFS.
