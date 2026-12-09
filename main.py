@@ -10,6 +10,27 @@ from pymongo import MongoClient, ASCENDING, DESCENDING
 from bson import ObjectId
 from passlib.context import CryptContext
 
+
+SITE_CONTENT_DEFAULTS = {
+    "meta.title":"MBH AUDIO — Sound & Event Production", "meta.description":"MBH AUDIO — rental sound system profesional untuk wedding, konser, gathering, seminar, dan berbagai acara.",
+    "topline.offer":"SOUND SYSTEM • TATA CAHAYA • PRODUKSI ACARA", "topline.whatsapp":"WhatsApp kami ↗",
+    "brand.mark":"M", "brand.short":"MBH", "brand.name":"AUDIO", "brand.tagline":"SOUND SYSTEM & PRODUKSI ACARA",
+    "nav.services":"Layanan", "nav.packages":"Paket", "nav.gallery":"Galeri", "nav.about":"Tentang", "nav.faq":"FAQ", "nav.track":"Cek Pemesanan", "nav.booking":"Booking Sekarang ↗",
+    "hero.eyebrow":"SUARA YANG MENGHIDUPKAN MOMEN", "hero.title1":"Jadikan Setiap", "hero.title2":"Momen", "hero.title3":"Lebih Berkesan.", "hero.description":"Pengalaman audio dan produksi acara yang dirancang dengan detail. Dari acara kecil hingga panggung berskala besar, kami hadirkan kualitas suara terbaik.", "hero.primary":"Rencanakan Acara ↗", "hero.secondary":"Lihat pengalaman kami", "hero.meta1.title":"AUDIO PROFESIONAL", "hero.meta1.desc":"Peralatan terawat", "hero.meta2.title":"TIM AHLI", "hero.meta2.desc":"Tim berpengalaman", "hero.meta3.title":"TEPAT WAKTU", "hero.meta3.desc":"Tepat waktu & profesional", "hero.stamp1":"EST.", "hero.stamp2":"MBH", "hero.stamp3":"PENGALAMAN ACARA", "hero.scroll":"GULIR UNTUK MELIHAT ↓",
+    "trust.1":"Audio system profesional", "trust.2":"Operator & crew berpengalaman", "trust.3":"Paket fleksibel sesuai kebutuhan", "trust.4":"Konsultasi sebelum acara",
+    "about.kicker":"TENTANG KAMI — 01", "about.title1":"Kami hadirkan", "about.title2":"pengalaman suara", "about.title3":"terbaik.", "about.lead":"Lebih dari sekadar menyewakan perangkat audio. MBH AUDIO membantu memastikan setiap momen terdengar sempurna.", "about.body":"Kami menyediakan kebutuhan sound system, lighting, dan dukungan teknis untuk wedding, gathering, seminar, konser, launching, hingga acara komunitas. Setiap kebutuhan dibicarakan lebih dulu agar konfigurasi dan anggaran sesuai dengan acara Anda.", "about.cta":"Ceritakan acara Anda ↗",
+    "services.kicker":"LAYANAN KAMI — 02", "services.title1":"Produksi acara", "services.title2":"lebih mudah.", "services.intro":"Satu partner untuk kebutuhan teknis acara Anda. Pilih layanan yang dibutuhkan dan konsultasikan detailnya bersama tim kami.",
+    "service.1.tag":"01 / AUDIO", "service.1.title":"Sistem Suara", "service.1.desc":"Speaker, subwoofer, mixer, microphone, dan operator sesuai skala acara.", "service.2.tag":"02 / LIGHTING", "service.2.title":"Tata Cahaya Panggung", "service.2.desc":"Lighting panggung untuk membangun suasana dan memperkuat pengalaman visual.", "service.3.tag":"03 / CREW", "service.3.title":"Kru Teknis", "service.3.desc":"Sound engineer dan kru teknis untuk instalasi, pengoperasian, dan standby.", "service.4.tag":"04 / EVENT", "service.4.title":"Dukungan Acara", "service.4.desc":"Dukungan kebutuhan teknis event yang dapat disesuaikan dengan rundown.",
+    "packages.popular":"MOST POPULAR", "packages.kicker":"PAKET KAMI — 03", "packages.title1":"Temukan paket", "packages.title2":"yang tepat.", "packages.intro":"Harga paket merupakan harga awal untuk durasi satu hari. Kebutuhan lokasi, transportasi, durasi, dan konfigurasi khusus akan dikonfirmasi oleh admin.",
+    "feature.kicker":"SUASANA YANG TEPAT — 04", "feature.title1":"Setiap detail", "feature.title2":"membawa perbedaan.", "feature.desc":"Dari pemilihan perangkat hingga pengecekan akhir, kami memperhatikan detail agar acara berjalan lebih tenang dan berkesan.", "feature.button":"Diskusikan kebutuhan ↗",
+    "process.kicker":"CARA PEMESANAN — 05", "process.title1":"Langkah mudah.", "process.title2":"Suara terbaik.", "step.1.title":"Ceritakan acara", "step.1.desc":"Isi tanggal, lokasi, jenis acara, dan kebutuhan Anda.", "step.2.title":"Pilih paket", "step.2.desc":"Tentukan paket awal. Tim kami akan bantu menyesuaikan setup.", "step.3.title":"Konfirmasi & DP", "step.3.desc":"Admin memeriksa ketersediaan dan mengirim instruksi pembayaran resmi.", "step.4.title":"Nikmati acara Anda", "step.4.desc":"Tim menyiapkan perangkat sesuai kesepakatan dan jadwal acara.",
+    "booking.kicker":"WUJUDKAN ACARA ANDA — 06", "booking.title1":"Ceritakan", "booking.title2":"acara Anda.", "booking.desc":"Isi detail awal pemesanan. Tim MBH AUDIO akan menghubungi Anda untuk konfirmasi ketersediaan, biaya final, dan ketentuan sewa.", "booking.contactLabel":"INGIN DISKUSI CEPAT?", "booking.contactButton":"Hubungi WhatsApp ↗", "booking.note":"* Booking belum dianggap terkonfirmasi sebelum mendapat persetujuan admin dan pembayaran DP sesuai kesepakatan.", "booking.panel":"Siap merencanakan acara Anda?", "booking.openForm":"Buka Formulir Pemesanan ↗", "booking.formTitle":"FORMULIR PEMESANAN", "booking.formNo":"FORMULIR 01 / 01", "booking.submit":"Kirim permintaan pemesanan ↗", "booking.costLabel":"Perkiraan biaya", "booking.costNote":"Harga final dapat berubah setelah survei/konsultasi lokasi dan kebutuhan teknis.", "booking.privacy":"Data digunakan untuk memproses permintaan pemesanan Anda.",
+    "form.name":"Nama lengkap", "form.phone":"Nomor WhatsApp", "form.email":"Email (opsional)", "form.event":"Jenis acara", "form.date":"Tanggal acara", "form.duration":"Durasi (hari)", "form.location":"Lokasi acara", "form.package":"Pilih paket", "form.addons":"Layanan tambahan", "form.payment":"Metode pembayaran", "form.notes":"Catatan kebutuhan", "form.namePlaceholder":"Nama pemesan", "form.phonePlaceholder":"08xxxxxxxxxx", "form.emailPlaceholder":"email@anda.com", "form.eventPlaceholder":"Pilih jenis acara", "form.locationPlaceholder":"Nama gedung / alamat / kota", "form.packagePlaceholder":"Pilih paket sound system", "form.notesPlaceholder":"Contoh: jumlah tamu, indoor/outdoor, kebutuhan mic, lighting...",
+    "track.kicker":"STATUS PEMESANAN — 07", "track.title1":"Sudah memesan?", "track.title2":"Lacak di sini.", "track.desc":"Masukkan kode booking untuk melihat status pemesanan dan pembayaran.", "track.placeholder":"Contoh: MBH-A1B2C3", "track.button":"Cek status ↗",
+    "faq.kicker":"INFORMASI — 08", "faq.title1":"Pertanyaan", "faq.title2":"yang sering diajukan.", "faq.1.q":"Apakah harga sudah termasuk transportasi?", "faq.1.a":"Biaya transportasi dan akomodasi (jika diperlukan) dihitung berdasarkan lokasi acara dan akan dikonfirmasi sebelum booking disetujui.", "faq.2.q":"Bagaimana cara mengunci tanggal acara?", "faq.2.a":"Kirim permintaan pemesanan terlebih dahulu. Tanggal baru dianggap terkonfirmasi setelah admin memeriksa ketersediaan, menyepakati biaya, dan menerima DP sesuai instruksi resmi.", "faq.3.q":"Berapa DP yang harus dibayarkan?", "faq.3.a":"Persentase DP awal pada sistem adalah 30% dan dapat diubah admin. Nilai final mengikuti penawaran dan kesepakatan tertulis.", "faq.4.q":"Apakah bisa request paket khusus?", "faq.4.a":"Bisa. Tuliskan kebutuhan pada catatan booking atau hubungi tim melalui WhatsApp untuk konsultasi konfigurasi.", "faq.5.q":"Bagaimana jika ingin membatalkan atau mengubah jadwal?", "faq.5.a":"Ketentuan pembatalan, perubahan jadwal, overtime, kerusakan perangkat, dan pengembalian dana harus disepakati tertulis dengan admin sebelum pembayaran.",
+    "footer.tagline1":"Menciptakan momen lebih baik", "footer.tagline2":"melalui suara terbaik.", "footer.button":"Hubungi kami ↗", "footer.copyright":"HAK CIPTA DILINDUNGI.", "footer.closing":"SIAP UNTUK MOMEN BESAR BERIKUTNYA."
+}
+
 BASE=Path(__file__).resolve().parent
 PUBLIC=BASE/'public'
 # Avoid /app/uploads, which is already occupied in this FastAPI Cloud deployment.
@@ -35,8 +56,9 @@ def startup():
         db.packages.insert_many([dict(name=n,subtitle=s,description=d,price=p,capacity=c,features=f,image=i,active=True,created_at=datetime.utcnow()) for n,s,d,p,c,f,i in rows])
     if db.add_ons.count_documents({})==0: db.add_ons.insert_many([{'name':n,'price':p,'active':True} for n,p in [('Extra microphone',100000),('Lighting tambahan',350000),('Operator tambahan',250000),('Karaoke set',200000)]])
     if db.inventory.count_documents({})==0: db.inventory.insert_many([{'name':n,'category':'Audio','quantity':q,'condition':'Baik','notes':''} for n,q in [('Speaker aktif',4),('Subwoofer',2),('Microphone wireless',4),('Mixer digital',1)]])
-    defaults={'dp_percent':'30','whatsapp_number':os.getenv('WHATSAPP_NUMBER','628315223324'),'qris_image':'','bank_name':'','bank_account':'','bank_holder':''}
+    defaults={'dp_percent':'30','whatsapp_number':os.getenv('WHATSAPP_NUMBER','628315223324'),'qris_image':'','bank_name':'','bank_account':'','bank_holder':'','hero_image':'/assets/hero-stage.png','feature_image':'https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=90'}
     for k,v in defaults.items(): db.settings.update_one({'key':k},{'$setOnInsert':{'key':k,'value':v}},upsert=True)
+    db.settings.update_one({'key':'site_content'},{'$setOnInsert':{'key':'site_content','value':SITE_CONTENT_DEFAULTS}},upsert=True)
     email=os.getenv('ADMIN_EMAIL','').lower(); password=os.getenv('ADMIN_PASSWORD','')
     if email and password and not password.startswith('GANTI_') and not db.admins.find_one({'email':email}): db.admins.insert_one({'name':os.getenv('ADMIN_NAME','Admin'),'email':email,'password_hash':pwd.hash(password),'role':'admin','created_at':datetime.utcnow()})
 
@@ -62,6 +84,11 @@ def money(v):
 
 def body_dict(b): return b if isinstance(b,dict) else {}
 
+def site_content_value():
+    row=db.settings.find_one({'key':'site_content'}) or {}
+    stored=row.get('value') if isinstance(row.get('value'),dict) else {}
+    return {**SITE_CONTENT_DEFAULTS, **stored}
+
 @app.get('/api/health')
 def health():
     client.admin.command('ping'); return {'ok':True,'service':'MBH AUDIO API','database':'MongoDB'}
@@ -69,8 +96,8 @@ def health():
 def public_data():
     packages=[clean(x) for x in db.packages.find({'active':True}).sort('price',1)]
     addons=[clean(x) for x in db.add_ons.find({'active':True}).sort('name',1)]
-    settings={x['key']:x['value'] for x in db.settings.find({'key':{'$in':['dp_percent','whatsapp_number','qris_image','bank_name','bank_account','bank_holder']}})}
-    return {'packages':packages,'addOns':addons,'settings':settings}
+    settings={x['key']:x['value'] for x in db.settings.find({'key':{'$in':['dp_percent','whatsapp_number','qris_image','bank_name','bank_account','bank_holder','hero_image','feature_image']}})}
+    return {'packages':packages,'addOns':addons,'settings':settings,'content':site_content_value()}
 @app.post('/api/bookings',status_code=201)
 async def create_booking(req:Request):
     b=body_dict(await req.json()); required=['customer_name','phone','event_type','event_date','location','package_id']
@@ -164,8 +191,54 @@ def settings(req:Request): require_admin(req); return {x['key']:x['value'] for x
 async def save_settings(req:Request):
     require_admin(req); b=body_dict(await req.json())
     for k,v in b.items():
-        if k in ['dp_percent','whatsapp_number','qris_image','bank_name','bank_account','bank_holder']: db.settings.update_one({'key':k},{'$set':{'value':str(v)}},upsert=True)
+        if k in ['dp_percent','whatsapp_number','qris_image','bank_name','bank_account','bank_holder','hero_image','feature_image']: db.settings.update_one({'key':k},{'$set':{'value':str(v)}},upsert=True)
     return {'ok':True}
+@app.get('/api/admin/content')
+def get_admin_content(req:Request):
+    require_admin(req)
+    return site_content_value()
+
+@app.put('/api/admin/content')
+async def update_admin_content(req:Request):
+    require_admin(req); values=body_dict(await req.json())
+    allowed=set(SITE_CONTENT_DEFAULTS)
+    updated={}
+    for key,value in values.items():
+        if key in allowed:
+            text_value=str(value if value is not None else '').strip()
+            if len(text_value)>2000: raise HTTPException(400,f'Teks {key} terlalu panjang (maksimal 2.000 karakter).')
+            updated[key]=text_value
+    current=site_content_value(); current.update(updated)
+    db.settings.update_one({'key':'site_content'},{'$set':{'value':current}},upsert=True)
+    return {'ok':True,'content':current}
+
+@app.get('/api/admin/addons')
+def list_addons(req:Request):
+    require_admin(req); return [clean(x) for x in db.add_ons.find().sort('name',1)]
+
+@app.post('/api/admin/addons',status_code=201)
+async def create_addon(req:Request):
+    require_admin(req); b=body_dict(await req.json())
+    name=str(b.get('name','')).strip()
+    if not name: raise HTTPException(400,'Nama layanan tambahan wajib diisi.')
+    d={'name':name,'price':money(b.get('price')),'active':b.get('active') is not False}
+    r=db.add_ons.insert_one(d); d['id']=str(r.inserted_id); return d
+
+@app.put('/api/admin/addons/{id}')
+async def update_addon(id:str,req:Request):
+    require_admin(req); b=body_dict(await req.json()); oidv=oid(id)
+    if not oidv: raise HTTPException(400,'ID layanan tambahan tidak valid.')
+    d={'name':str(b.get('name','')).strip(),'price':money(b.get('price')),'active':b.get('active') is not False}
+    db.add_ons.update_one({'_id':oidv},{'$set':d}); item=db.add_ons.find_one({'_id':oidv})
+    if not item: raise HTTPException(404,'Layanan tambahan tidak ditemukan.')
+    return clean(item)
+
+@app.delete('/api/admin/addons/{id}')
+def remove_addon(id:str,req:Request):
+    require_admin(req); oidv=oid(id)
+    if not oidv: raise HTTPException(400,'ID layanan tambahan tidak valid.')
+    db.add_ons.update_one({'_id':oidv},{'$set':{'active':False}}); return {'ok':True}
+
 @app.get('/api/admin/report')
 def report(req:Request):
     require_admin(req); bookings=list(db.bookings.find()); expenses=list(db.expenses.find()); m={}
@@ -173,6 +246,12 @@ def report(req:Request):
         dt=b.get('created_at',datetime.utcnow()); month=dt.strftime('%Y-%m') if isinstance(dt,datetime) else str(dt)[:7]; m.setdefault(month,{'month':month,'bookings':0,'revenue':0}); m[month]['bookings']+=1
         if b.get('status') in ['confirmed','completed']:m[month]['revenue']+=b.get('subtotal',0)
     return {'monthly':sorted(m.values(),key=lambda x:x['month'],reverse=True)[:12],'expenses':sum(x.get('amount',0) for x in expenses)}
+
+@app.get('/admin')
+def admin_page(): return FileResponse(PUBLIC/'admin.html')
+
+@app.get('/admin/')
+def admin_page_slash(): return FileResponse(PUBLIC/'admin.html')
 
 app.mount('/uploads',StaticFiles(directory=str(UPLOADS)),name='uploads')
 app.mount('/',StaticFiles(directory=str(PUBLIC),html=True),name='frontend')

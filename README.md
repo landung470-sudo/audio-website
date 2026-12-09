@@ -31,3 +31,10 @@ Jangan unggah `.env` berisi rahasia ke GitHub.
 ### Penyimpanan bukti pembayaran
 
 File bukti pembayaran disimpan pada `mbh_media_storage/uploads/`, bukan `/app/uploads`, agar tidak bentrok dengan path yang sudah ditempati di deployment ini. Periksa kebijakan penyimpanan FastAPI Cloud sebelum mengandalkan disk lokal untuk penyimpanan permanen; untuk bukti transaksi jangka panjang, gunakan penyimpanan objek persisten atau GridFS.
+
+
+## Panel admin terpisah & pengelolaan konten
+- Buka panel pengelola melalui `https://alamat-website/admin`. Halaman ini hanya menampilkan panel admin, tidak menampilkan halaman depan.
+- Menu admin mencakup ringkasan, pemesanan, paket sewa, layanan tambahan, inventaris, pengeluaran, konten/tulisan halaman depan, pengaturan website, dan pembayaran.
+- Konten tersimpan di MongoDB pada dokumen pengaturan `site_content`; data pemesanan dan katalog yang sudah ada tidak dihapus.
+- Footer halaman depan memiliki tautan Admin menuju `/admin`.
