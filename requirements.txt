@@ -1,6 +1,6 @@
 fastapi[standard]
 uvicorn[standard]
-motor
 pymongo
 python-dotenv
 itsdangerous
+passlib[bcrypt]
