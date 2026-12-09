@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="same-origin">
+  <title>Masuk Admin — MBH AUDIO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=secure-admin-20261209-1">
+  <link rel="stylesheet" href="/admin.css?v=secure-admin-20261209-1">
+</head>
+<body class="admin-page admin-login-page">
+  <header class="admin-top">
+    <a class="admin-brand" href="/"><span class="brandmark">M</span><span>MBH <b>AUDIO</b><small>PORTAL ADMINISTRATOR</small></span></a>
+    <div class="admin-top-right"><a href="/" class="back-site">Kembali ke website ↗</a></div>
+  </header>
+  <main class="admin-login-main">
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="section-kicker">AKSES TERBATAS / ADMINISTRATOR</div>
+      <h1 id="loginTitle">Selamat datang <em>kembali.</em></h1>
+      <p>Masuk untuk mengelola pemesanan dan seluruh pengaturan website MBH AUDIO.</p>
+      <form id="adminLoginForm" autocomplete="on">
+        <label for="adminEmail">Email admin</label>
+        <input id="adminEmail" name="email" type="email" autocomplete="username" required maxlength="254" placeholder="email admin">
+        <label for="adminPassword">Kata sandi</label>
+        <input id="adminPassword" name="password" type="password" autocomplete="current-password" required maxlength="1024" placeholder="Kata sandi admin">
+        <button id="adminLoginButton" class="btn btn-gold full" type="submit">Masuk ke Panel Admin ↗</button>
+        <div id="loginMessage" class="form-message" role="alert" aria-live="polite"></div>
+      </form>
+      <a href="/" class="login-back">← Kembali ke halaman utama</a>
+      <div class="admin-login-security">Akses admin dilindungi sesi aman dan pembatasan percobaan masuk.</div>
+    </section>
+  </main>
+  <script src="/admin-login.js?v=secure-admin-20261209-1" defer></script>
+</body>
+</html>

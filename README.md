@@ -38,3 +38,26 @@ File bukti pembayaran disimpan pada `mbh_media_storage/uploads/`, bukan `/app/up
 - Menu admin mencakup ringkasan, pemesanan, paket sewa, layanan tambahan, inventaris, pengeluaran, konten/tulisan halaman depan, pengaturan website, dan pembayaran.
 - Konten tersimpan di MongoDB pada dokumen pengaturan `site_content`; data pemesanan dan katalog yang sudah ada tidak dihapus.
 - Footer halaman depan memiliki tautan Admin menuju `/admin`.
+
+
+## Login admin dan keamanan (wajib sebelum dipakai publik)
+- Link Admin pada footer membuka `/admin`, yaitu halaman login tersendiri. Setelah login berhasil dan cookie sesi terverifikasi, browser berpindah ke `/admin/panel`. Pengguna tanpa sesi yang valid akan diarahkan kembali ke `/admin`.
+- Di FastAPI Cloud → Environment Variables, isi `SESSION_SECRET` dengan nilai acak minimal 32 karakter. Contoh membuatnya di komputer: `python -c "import secrets; print(secrets.token_urlsafe(48))"`. Salin hasilnya ke variabel tersebut. Jangan memakai contoh teks atau password akun. Gunakan satu nilai yang sama untuk semua replica.
+- Pastikan `COOKIE_SECURE=true` dan website diakses melalui HTTPS. Jangan bagikan nilai `SESSION_SECRET`, `MONGODB_URI`, `ADMIN_PASSWORD`, cookie, atau token sesi.
+- Login memakai pembatasan percobaan, sesi cookie HttpOnly/SameSite, token CSRF untuk perubahan data, serta header keamanan. Mutasi admin memerlukan token CSRF yang diikat ke sesi.
+- `ADMIN_EMAIL` dan `ADMIN_PASSWORD` hanya membuat akun awal jika email belum ada di MongoDB. Mengubah Environment Variables tidak mengganti password akun admin yang sudah tersimpan.
+- Jika `SESSION_SECRET` diganti, seluruh sesi admin lama otomatis tidak berlaku dan semua admin perlu login ulang.
+- Alamat dashboard: `/admin/panel`; jangan bagikan link tersebut sebagai pengganti login.
+- Endpoint pelacakan booking publik hanya mengembalikan status dan informasi pembayaran yang diperlukan, bukan nama, nomor telepon, email, alamat, atau catatan pribadi pelanggan. Kode booking baru menggunakan nilai acak yang lebih panjang.
+
+## Pemeriksaan setelah deploy
+1. Buka `/admin`: harus tampil halaman login terpisah.
+2. Login: halaman akan pindah ke `/admin/panel` hanya setelah server mengembalikan sesi yang valid.
+3. Buka `/admin/panel` di jendela baru tanpa login: harus diarahkan ke `/admin`.
+4. Pada `/docs`, endpoint admin tetap dilindungi sesi; jangan gunakan tombol Execute untuk mengubah data tanpa sesi admin.
+
+- Berkas HTML dashboard admin disimpan di folder `private/`, di luar folder statis `public/`; akses dashboard hanya melalui rute `/admin/panel` setelah sesi divalidasi.
+- Halaman pelacakan publik hanya menampilkan kode booking, paket, tanggal, status dan nominal pembayaran. Data pribadi pemesan tidak dikirim ke browser publik.
+- Endpoint bukti pembayaran memeriksa tipe dan signature berkas dasar.
+
+- Saat mengganti berkas GitHub, hapus berkas lama `public/admin.html` bila masih ada. Dashboard yang baru berada di `private/admin.html`, bukan folder statis.
