@@ -1,0 +1,14 @@
+[project]
+name = "mbh-audio"
+version = "1.0.0"
+description = "Website penyewaan sound system MBH AUDIO"
+requires-python = "==3.12.*"
+dependencies = [
+  "fastapi[standard]==0.115.12",
+  "uvicorn[standard]==0.34.0",
+  "pymongo[srv]==4.11.3",
+  "python-multipart==0.0.20",
+  "itsdangerous==2.2.0",
+  "passlib[bcrypt]==1.7.4",
+  "bcrypt==4.0.1",
+]

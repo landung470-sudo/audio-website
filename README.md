@@ -1,41 +1,28 @@
 # MBH AUDIO — FastAPI + MongoDB
 
-Full-stack starter untuk website rental sound system MBH AUDIO. Frontend statis ada di `public/`, backend API memakai Python FastAPI, dan database memakai MongoDB Atlas.
+Paket ini disusun untuk FastAPI Cloud dengan seluruh berkas aplikasi berada langsung di root repositori.
 
-## Deploy di hosting FastAPI
-- **Root / app directory:** `mbh_audio_pro` (atau direktori repo yang berisi `main.py`)
-- **Build/install command:** `pip install -r requirements.txt`
-- **Start command:** `uvicorn main:app --host 0.0.0.0 --port $PORT`
-- Pastikan hosting menggunakan Python 3.12.
+## Deploy ke FastAPI Cloud dari GitHub
+1. Ekstrak ZIP ini di komputer.
+2. Unggah/commit ISI folder ini langsung ke root repositori GitHub (jangan mengunggah ZIP sebagai satu berkas).
+3. Di FastAPI Cloud → Settings → Build & Deploy → Root Directory, kosongkan nilainya agar memakai root repositori.
+4. Jika repositori memiliki `uv.lock` lama, hapus file itu atau perbarui lock agar mengikuti `pyproject.toml` ini.
+5. Pastikan commit dikirim ke default branch yang terhubung ke FastAPI Cloud.
+6. Simpan dan deploy ulang.
 
-## Environment variables
-Salin `.env.example` ke `.env` untuk lokal, atau masukkan setiap variabel sebagai Environment Variables di hosting:
-- `MONGODB_URI`: connection string MongoDB Atlas
-- `MONGODB_DB`: nama database, default `mbh_audio`
-- `SESSION_SECRET`: secret acak yang panjang dan rahasia
-- `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: akun admin awal
-- `WHATSAPP_NUMBER`: nomor WA internasional tanpa tanda +
-- `COOKIE_SECURE=true` jika memakai HTTPS
+FastAPI Cloud membaca dependensi dari `pyproject.toml`; `requirements.txt` juga disertakan. `requires-python` mengunci runtime ke Python 3.12.x.
 
-Jangan commit `.env` atau membagikan URI/password database.
+## Environment Variables
+- `MONGODB_URI`: URI MongoDB Atlas (simpan rahasia; jangan commit ke GitHub).
+- `MONGODB_DB`: `mbh_audio`
+- `SESSION_SECRET`: secret acak yang panjang.
+- `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`: kredensial admin awal.
+- `WHATSAPP_NUMBER`: nomor WhatsApp internasional tanpa tanda +.
+- `COOKIE_SECURE`: `true` jika memakai HTTPS.
 
-## Lokal
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-uvicorn main:app --reload --host 127.0.0.1 --port 8000
-```
-Buka http://127.0.0.1:8000 dan cek API di `/docs`.
+Jangan unggah `.env` berisi rahasia ke GitHub.
 
-## Catatan sebelum produksi
-- Pastikan MongoDB Atlas Network Access mengizinkan outbound IP hosting (gunakan allowlist yang disarankan provider; hindari 0.0.0.0/0 bila provider memberi IP tetap).
-- File bukti pembayaran saat ini disimpan di folder `uploads/`. Pada hosting dengan filesystem ephemeral, pindahkan upload ke object storage persisten sebelum menerima transaksi nyata.
-- QRIS dan transfer masih diverifikasi manual; belum ada payment gateway.
-- Uji booking, login, status pembayaran, dan kebijakan backup sebelum publikasi.
-
-## Pembaruan tampilan
-- Teks antarmuka utama dan panel admin menggunakan Bahasa Indonesia.
-- Tombol **Booking Sekarang**, **Rencanakan Acara**, tombol diskusi kebutuhan, dan tombol **Pilih paket** membuka formulir pemesanan dalam jendela pop-up.
-- Formulir tetap menggunakan API pemesanan dan perhitungan estimasi yang sama.
+## Catatan
+- FastAPI Cloud mengelola proses startup; jangan mengatur Start Command Uvicorn manual pada platform ini.
+- Upload lokal berada di `uploads/`; gunakan object storage persisten sebelum produksi jika filesystem hosting bersifat sementara.
+- QRIS/transfer masih memerlukan verifikasi manual kecuali payment gateway diintegrasikan.
